@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── AI SkillQuest · soft premium EdTech theme ── */
+    --background: 255 55% 98%;
+    --foreground: 255 45% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 255 45% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 255 45% 15%;
+    --primary: 258 82% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 255 60% 95%;
+    --secondary-foreground: 258 60% 30%;
+    --muted: 255 45% 95%;
+    --muted-foreground: 255 15% 45%;
+    --accent: 255 100% 67%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 255 40% 90%;
+    --input: 255 35% 88%;
+    --ring: 258 82% 60%;
+    --radius: 0.9rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 255 45% 15%;
+    --sidebar-primary: 258 82% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 255 60% 95%;
+    --sidebar-accent-foreground: 258 60% 30%;
+    --sidebar-border: 255 40% 90%;
+    --sidebar-ring: 258 82% 60%;
+  }
+
+  .dark {
+    /* deep navy + dark purple surfaces (product spec §2) */
+    --background: 253 43% 6%;        /* #0B0915 */
+    --foreground: 255 100% 98%;      /* #F8F6FF */
+    --card: 254 30% 11%;             /* #171326 surface */
+    --card-foreground: 255 100% 98%;
+    --popover: 255 35% 16%;          /* #211A35 elevated */
+    --popover-foreground: 255 100% 98%;
+    --primary: 258 90% 66%;          /* #8B5CF6 */
+    --primary-foreground: 255 45% 8%;
+    --secondary: 255 35% 16%;
+    --secondary-foreground: 255 60% 88%;
+    --muted: 253 32% 14%;
+    --muted-foreground: 252 14% 60%; /* #938AA8 */
+    --accent: 258 90% 72%;
+    --accent-foreground: 255 45% 10%;
+    --destructive: 350 95% 72%;      /* #FB7185 */
+    --destructive-foreground: 255 45% 8%;
+    --border: 255 25% 21%;           /* #302744 */
+    --input: 255 25% 21%;
+    --ring: 258 90% 66%;
+    --sidebar-background: 254 39% 9%;   /* #100D1C */
+    --sidebar-foreground: 255 100% 98%;
+    --sidebar-primary: 258 90% 66%;
+    --sidebar-primary-foreground: 255 45% 8%;
+    --sidebar-accent: 255 35% 16%;
+    --sidebar-accent-foreground: 255 60% 88%;
+    --sidebar-border: 255 25% 21%;
+    --sidebar-ring: 258 90% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light;
+  }
+  .dark html,
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 12% -8%, hsl(255 100% 67% / 0.14), transparent),
+      radial-gradient(ellipse 55% 40% at 92% 2%, hsl(215 100% 62% / 0.10), transparent),
+      radial-gradient(ellipse 65% 55% at 50% 112%, hsl(258 82% 60% / 0.10), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: hsl(258 82% 60% / 0.22);
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(255 30% 80%);
+    border-radius: 8px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: hsl(255 25% 25%);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(258 70% 65%);
+  }
+}
+
+@layer components {
+  /* soft white card — the core surface of the new design */
+  .soft-card {
+    @apply rounded-2xl border bg-card text-card-foreground;
+    border-color: hsl(255 45% 92%);
+    box-shadow:
+      0 1px 2px hsl(255 45% 40% / 0.05),
+      0 8px 24px -12px hsl(255 55% 45% / 0.16);
+  }
+  .dark .soft-card {
+    border-color: hsl(255 28% 18%);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.3),
+      0 8px 24px -12px rgb(0 0 0 / 0.5);
+  }
+
+  /* light glassmorphism panel */
+  .glass {
+    background: linear-gradient(
+      145deg,
+      hsl(0 0% 100% / 0.82),
+      hsl(255 70% 97% / 0.72)
+    );
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid hsl(255 60% 88% / 0.9);
+    box-shadow:
+      0 8px 32px hsl(255 55% 55% / 0.12),
+      inset 0 1px 0 hsl(0 0% 100% / 0.9);
+  }
+  .dark .glass {
+    background: linear-gradient(
+      145deg,
+      hsl(255 32% 13% / 0.72),
+      hsl(255 35% 9% / 0.62)
+    );
+    border: 1px solid hsl(255 60% 60% / 0.18);
+    box-shadow:
+      0 8px 32px hsl(255 40% 3% / 0.5),
+      inset 0 1px 0 hsl(0 0% 100% / 0.06);
+  }
+  .glass-strong {
+    background: linear-gradient(
+      145deg,
+      hsl(0 0% 100% / 0.94),
+      hsl(255 75% 97% / 0.88)
+    );
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid hsl(255 55% 86% / 0.95);
+    box-shadow:
+      0 12px 40px hsl(255 55% 55% / 0.16),
+      inset 0 1px 0 hsl(0 0% 100% / 0.95);
+  }
+  .dark .glass-strong {
+    background: linear-gradient(
+      145deg,
+      hsl(255 32% 14% / 0.9),
+      hsl(255 35% 10% / 0.82)
+    );
+    border: 1px solid hsl(255 60% 62% / 0.25);
+    box-shadow:
+      0 12px 40px hsl(255 40% 3% / 0.55),
+      inset 0 1px 0 hsl(0 0% 100% / 0.08);
+  }
+
+  /* gradient headline text */
+  .gradient-text {
+    background: linear-gradient(100deg, hsl(258 82% 50%), hsl(255 100% 66%) 55%, hsl(280 90% 62%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .gradient-text {
+    background: linear-gradient(100deg, hsl(258 95% 74%), hsl(255 100% 78%) 55%, hsl(280 90% 74%));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* legacy neon accent — kept for dark-mode energy accents */
+  .neon-text {
+    color: hsl(258 85% 58%);
+    text-shadow: 0 0 22px hsl(258 90% 60% / 0.35);
+  }
+  .dark .neon-text {
+    color: hsl(258 100% 78%);
+    text-shadow:
+      0 0 8px hsl(265 95% 66% / 0.9),
+      0 0 24px hsl(265 95% 60% / 0.55),
+      0 0 48px hsl(265 95% 55% / 0.35);
+  }
+  .neon-glow {
+    box-shadow: 0 6px 24px hsl(258 90% 60% / 0.4);
+  }
+
+  /* headings */
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* pastel category tile backgrounds */
+  .tile-purple { background: linear-gradient(135deg, #f1ecff, #e4dbff); }
+  .tile-blue   { background: linear-gradient(135deg, #eaf2ff, #d8e8ff); }
+  .tile-mint   { background: linear-gradient(135deg, #ddf8ea, #c9f2dd); }
+  .tile-peach  { background: linear-gradient(135deg, #fff0e4, #ffe3cf); }
+  .tile-rose   { background: linear-gradient(135deg, #ffe9f2, #ffd9e9); }
+  .tile-sky    { background: linear-gradient(135deg, #e6f7ff, #d2efff); }
+  .dark .tile-purple { background: linear-gradient(135deg, hsl(255 35% 16%), hsl(255 40% 12%)); }
+  .dark .tile-blue   { background: linear-gradient(135deg, hsl(215 40% 16%), hsl(215 45% 12%)); }
+  .dark .tile-mint   { background: linear-gradient(135deg, hsl(150 30% 14%), hsl(150 35% 11%)); }
+  .dark .tile-peach  { background: linear-gradient(135deg, hsl(25 35% 15%), hsl(25 40% 12%)); }
+  .dark .tile-rose   { background: linear-gradient(135deg, hsl(335 35% 15%), hsl(335 40% 12%)); }
+  .dark .tile-sky    { background: linear-gradient(135deg, hsl(195 40% 15%), hsl(195 45% 12%)); }
+
+  .animate-float {
+    animation: asq-float 7s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: asq-float 10s ease-in-out infinite;
+  }
+  .animate-pulse-slow {
+    animation: asq-pulse 3.2s ease-in-out infinite;
+  }
+  .animate-rise {
+    animation: asq-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes asq-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes asq-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes asq-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}

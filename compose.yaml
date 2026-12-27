@@ -1,0 +1,53 @@
+name: ai-skillquest-portable
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: skillquest
+      MYSQL_ROOT_PASSWORD: skillquest-local-root
+    volumes:
+      - skillquest-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pskillquest-local-root"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+
+  api:
+    build:
+      context: ./backend
+      args:
+        MAVEN_MIRROR_URL: ${MAVEN_MIRROR_URL:-https://repo.maven.apache.org/maven2}
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      DB_URL: jdbc:mysql://db:3306/skillquest?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: skillquest-local-root
+      JWT_SECRET: skillquest-portable-local-secret-not-for-public-hosting
+      AI_ENABLED: "false"
+      CORS_ALLOWED_ORIGINS: http://localhost:${SKILLQUEST_FRONTEND_PORT:-3000},http://127.0.0.1:${SKILLQUEST_FRONTEND_PORT:-3000}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${SKILLQUEST_BACKEND_PORT:-8080}:8080"
+
+  web:
+    build:
+      context: .
+      args:
+        NPM_CONFIG_REGISTRY: ${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org/}
+    restart: unless-stopped
+    environment:
+      API_PROXY_TARGET: http://api:8080
+    depends_on:
+      - api
+    ports:
+      - "${SKILLQUEST_FRONTEND_PORT:-3000}:3000"
+
+volumes:
+  skillquest-data:

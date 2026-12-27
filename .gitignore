@@ -1,0 +1,45 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+target/
+*.tsbuildinfo
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and runtime output
+*.log
+logs/
+test-results/
+playwright-report/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sw?
+
+# Archives and local data
+*.zip
+*.tar
+*.tar.gz
+*.dump
+*.sql.gz
+
+# Local reports, evidence, and packaging folders
+FINAL_SUBMISSION/
+PROJECT_DOCUMENTS/
+AI_SkillQuest_Portable/
+PART_II_INDIVIDUAL/
+GITHUB_PUBLISH/
+verify-*/
+*-shots/
+docx-qa/
+pdf-qa/
+docs/evidence/
