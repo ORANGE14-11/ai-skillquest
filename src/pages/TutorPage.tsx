@@ -189,7 +189,7 @@ export default function TutorPage() {
     const topics = mat.topics.length > 0 ? mat.topics : extractTopics(mat.content, 6);
     const qs = generateQuestionsFromMaterial(mat, genCount, topics);
     if (qs.length === 0) {
-      push([...messages, { role: 'AI', text: "I couldn't generate questions from that document — it may be too short.", createdAt: new Date().toISOString() }]);
+      push([...messages, { role: 'AI', text: "I couldn't generate questions from that document , it may be too short.", createdAt: new Date().toISOString() }]);
       return;
     }
     setQuizQ(null);
@@ -270,7 +270,7 @@ export default function TutorPage() {
     const reply = tutorReply(mode, text, { materials: mats, userName: user.name, weaknesses }, messages);
     push(base);
     setThinking(true);
-    let answer = `Offline local study assistant (rule-based, not an AI model):\n\n${reply.text}`;
+    let answer = `Offline local study assistant (rule based, not an AI model):\n\n${reply.text}`;
 
     if (hasServerSession()) {
       const prompted = `Teaching mode: ${mode}. ${text}`;
@@ -323,7 +323,7 @@ export default function TutorPage() {
           if (quizPicked === null) {
             push([
               ...messages,
-              { role: 'AI', text: 'Pick one of the options above first 👆 — click a choice, then press Send.', createdAt: new Date().toISOString() },
+              { role: 'AI', text: 'Pick one of the options above first 👆 , click a choice, then press Send.', createdAt: new Date().toISOString() },
             ]);
             return;
           }
@@ -349,7 +349,7 @@ export default function TutorPage() {
         push([
           ...messages,
           userMsg,
-          { role: 'AI', text: `No document loaded, so here's one from the general AI-competency bank — ${gq.topic}:\n\n${gq.type === 'SHORT_ANSWER' ? 'Short answer' : gq.type === 'TRUE_FALSE' ? 'True or False' : 'Multiple choice'} — ${gq.question}`, createdAt: new Date().toISOString() },
+          { role: 'AI', text: `No document loaded, so here's one from the general AI competency bank — ${gq.topic}:\n\n${gq.type === 'SHORT_ANSWER' ? 'Short answer' : gq.type === 'TRUE_FALSE' ? 'True or False' : 'Multiple choice'} — ${gq.question}`, createdAt: new Date().toISOString() },
         ]);
         setInput('');
         return;
@@ -395,7 +395,7 @@ export default function TutorPage() {
         <Bot className="mx-auto h-8 w-8 text-primary" />
         <h1 className="font-display mt-2 text-2xl font-bold tracking-widest neon-text">{t('AI TUTOR')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {t("Upload a document and I'll answer from it — or generate a quiz from it on the spot.")}
+          {t("Upload a document and I'll answer from it , or generate a quiz from it on the spot.")}
         </p>
       </div>
 
@@ -431,24 +431,9 @@ export default function TutorPage() {
       </div>
       {uploadError && <p className="mb-3 text-sm text-destructive">{uploadError}</p>}
 
-      <div className="mb-4 rounded-xl border border-primary/20 bg-primary/5 p-3" data-testid="rag-status">
-        {hasServerSession() ? (
-          <div className="flex flex-wrap items-center gap-3">
-            <Select value={serverCourseId} onValueChange={setServerCourseId}>
-              <SelectTrigger className="w-64 bg-card"><SelectValue placeholder="Course knowledge base" /></SelectTrigger>
-              <SelectContent>
-                {serverCourses.map((course) => <SelectItem key={course.id} value={course.id}>{course.title}</SelectItem>)}
-              </SelectContent>
-            </Select>
-            <Badge variant={aiStatus?.liveAiConfigured ? 'default' : 'secondary'}>
-              {aiStatus ? (aiStatus.liveAiConfigured ? 'Live AI configured' : 'Live AI blocked: no API key') : 'Checking server AI status…'}
-            </Badge>
-            <p className="text-xs text-muted-foreground">
-              Server RAG · {aiStatus?.embeddingProvider ?? 'detecting embeddings'} · personal uploads above remain local.
-            </p>
-          </div>
+      
         ) : (
-          <p className="text-xs text-muted-foreground">Offline local study assistant · document extraction and quizzes run in this browser; no AI model or server persistence is claimed.</p>
+          <p className="text-xs text-muted-foreground">study assistant ·</p>
         )}
       </div>
 
