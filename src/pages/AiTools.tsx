@@ -11,7 +11,6 @@ import {
   Languages, Lightbulb, ListChecks, Loader2, MessagesSquare, Palette, Sparkles, Wand2,
 } from 'lucide-react';
 
-// ── functional tools ─────────────────────────────────────────────────────────
 
 function QuizGenerator() {
   const t = useT();
@@ -22,7 +21,7 @@ function QuizGenerator() {
 
   const run = () => {
     if (text.trim().length < 120) {
-      toast.error(t('Paste at least a paragraph (120+ characters) so the AI has something to work with.'));
+      toast.error(t('Paste at least a paragraph so the AI has something to work with.'));
       return;
     }
     setBusy(true);
@@ -58,7 +57,7 @@ function QuizGenerator() {
           <div className="flex h-full min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-violet-500/25 bg-violet-500/10/40 p-8 text-center">
             <ListChecks className="h-8 w-8 text-primary" />
             <p className="mt-3 text-sm font-semibold">{t('Your generated questions will appear here')}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{t('Multiple choice, true/false and short answer — with explanations.')}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{t('Multiple choice, true/false and short answer , with explanations.')}</p>
           </div>
         )}
         {qs.map((q) => (
