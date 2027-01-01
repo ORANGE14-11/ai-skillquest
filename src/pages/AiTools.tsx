@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/button';
 import { useT } from '@/i18n';
 import type { Material } from '@/types';
 import {
-  ArrowRight, BookOpen, Bot, FileText, GraduationCap,
-  Languages, Lightbulb, ListChecks, Loader2, MessagesSquare, Palette, Sparkles, Wand2,
+  ArrowRight, BookOpen, GraduationCap,ListChecks, Loader2, Sparkles, Wand2,
+  
 } from 'lucide-react';
 
 
@@ -215,16 +215,7 @@ function StudyPlan() {
   );
 }
 
-// ── hub page ─────────────────────────────────────────────────────────────────
 
-const COMING_SOON = [
-  { icon: Bot, title: 'AI Code Helper' },
-  { icon: MessagesSquare, title: 'AI Question Answering' },
-  { icon: FileText, title: 'AI Notes Summarizer' },
-  { icon: Lightbulb, title: 'AI Code Explainer' },
-  { icon: Languages, title: 'AI Translation Assistant' },
-  { icon: Palette, title: 'AI Image Generator' },
-];
 
 export default function AiTools() {
   const { user } = useAuth();
@@ -235,16 +226,14 @@ export default function AiTools() {
 
   const TABS = [
     { id: 'quiz' as const, icon: ListChecks, title: t('AI Quiz Generator'), desc: t('Turn any text into a quiz instantly') },
-    { id: 'flash' as const, icon: BookOpen, title: t('AI Flashcard Generator'), desc: t('Auto-built cards for spaced repetition') },
-    { id: 'plan' as const, icon: GraduationCap, title: t('AI Study Planner'), desc: t('A day-by-day plan from your goal') },
+    { id: 'flash' as const, icon: BookOpen, title: t('AI Flashcard Generator'), desc: t('Auto built cards for spaced repetition') },
+    { id: 'plan' as const, icon: GraduationCap, title: t('AI Study Planner'), desc: t('A day by day plan from your goal') },
   ];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <h1 className="font-display text-2xl font-extrabold tracking-tight">{t('AI Tools Hub')}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        {t('A productivity toolkit powered by the SkillQuest content engine — everything runs locally, no API key needed.')}
-      </p>
+     
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         {TABS.map((tab) => (
@@ -270,21 +259,7 @@ export default function AiTools() {
         {active === 'plan' && <StudyPlan />}
       </div>
 
-      {/* honest roadmap */}
-      <h2 className="font-display mt-10 text-lg font-extrabold tracking-tight">{t('More tools coming soon')}</h2>
-      <p className="mt-1 text-xs text-muted-foreground">
-        {t('These tools need an external AI API key — they are shown as roadmap, not faked.')}
-      </p>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {COMING_SOON.map((c) => (
-          <div key={c.title} className="soft-card flex flex-col items-center gap-2 p-4 opacity-60">
-            <c.icon className="h-5 w-5 text-muted-foreground" />
-            <span className="text-center text-[11px] font-semibold">{c.title}</span>
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-bold uppercase text-muted-foreground">{t('Soon')}</span>
-          </div>
-        ))}
-      </div>
-
+     
       <div className="mt-8 flex items-center justify-between rounded-2xl bg-gradient-to-r from-violet-500/10 to-sky-500/10 p-5">
         <div>
           <p className="text-sm font-bold">{t('Need a tutor that reads your actual documents?')}</p>
