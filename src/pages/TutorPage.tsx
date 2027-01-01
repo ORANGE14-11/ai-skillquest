@@ -69,13 +69,13 @@ export default function TutorPage() {
   const [quizQ, setQuizQ] = useState<GeneratedQuestion | null>(null);
   const [quizPicked, setQuizPicked] = useState<number | null>(null);
   const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [, setUploadError] = useState<string | null>(null);
   const [docQuiz, setDocQuiz] = useState<DocQuiz | null>(null);
   const [genCount, setGenCount] = useState(10);
   const [thinking, setThinking] = useState(false);
-  const [aiStatus, setAiStatus] = useState<AiStatus | null>(null);
-  const [serverCourses, setServerCourses] = useState<{ id: string; title: string }[]>([]);
-  const [serverCourseId, setServerCourseId] = useState('python-zero');
+  const [, setAiStatus] = useState<AiStatus | null>(null);
+  const [, setServerCourses] = useState<{ id: string; title: string }[]>([]);
+  const [serverCourseId] = useState('python-zero');
   const fileRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
