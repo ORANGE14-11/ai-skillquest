@@ -357,7 +357,7 @@ export default function TutorPage() {
       const topics = mat.topics.length > 0 ? mat.topics : extractTopics(mat.content, 3);
       const gen = generateQuestionsFromMaterial(mat, 1, topics);
       if (gen.length === 0) {
-        push([...messages, userMsg, { role: 'AI', text: 'Could not build a question from that material — try uploading a richer document.', createdAt: new Date().toISOString() }]);
+        push([...messages, userMsg, { role: 'AI', text: 'Could not build a question from that material , try uploading a richer document.', createdAt: new Date().toISOString() }]);
         setInput('');
         return;
       }
@@ -428,14 +428,7 @@ export default function TutorPage() {
             </button>
           </span>
         ))}
-      </div>
-      {uploadError && <p className="mb-3 text-sm text-destructive">{uploadError}</p>}
-
       
-        ) : (
-          <p className="text-xs text-muted-foreground">study assistant ·</p>
-        )}
-      </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Select value={classId} onValueChange={setClassId}>
