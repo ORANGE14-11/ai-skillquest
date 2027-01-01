@@ -428,7 +428,7 @@ export default function TutorPage() {
             </button>
           </span>
         ))}
-      
+       </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Select value={classId} onValueChange={setClassId}>
