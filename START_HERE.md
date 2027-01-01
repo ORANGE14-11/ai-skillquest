@@ -9,6 +9,17 @@
 
 Java, Maven, Node.js, npm, and MySQL do not need to be installed separately when using Docker.
 
+## Clone the private repository
+
+Ask the repository owner to add your GitHub account as a collaborator, then clone and enter the project directory:
+
+```bash
+git clone https://github.com/ORANGE14-11/ai-skillquest.git
+cd ai-skillquest
+```
+
+Run the startup commands below from this repository root. If GitHub rejects access, confirm that you are signed in with the invited account before troubleshooting Docker.
+
 ## Windows
 
 1. Install and open Docker Desktop. Wait until Docker is running.
